@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share & Care – Donate Unused Items</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4b7bec;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .section {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #4b7bec;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Share & Care</h1>
+  <p>Connecting unused items to people who need them</p>
+</header>
+
+<div class="section">
+
+  <div class="card">
+    <h2>Donate an Item</h2>
+    <p>Fill out the form to list an item you want to give away.</p>
+    <input id="donorName" placeholder="Your name" />
+    <input id="donorItem" placeholder="Item you're donating" />
+    <textarea id="donorDesc" placeholder="Short description"></textarea>
+    <button onclick="addDonation()">Submit Donation</button>
+  </div>
+
+  <div class="card">
+    <h2>Items Available</h2>
+    <p>People in need can browse the list below.</p>
+    <div id="output"></div>
+  </div>
+
+</div>
+
+<script>
+  function addDonation() {
+    const name = document.getElementById('donorName').value;
+    const item = document.getElementById('donorItem').value;
+    const desc = document.getElementById('donorDesc').value;
+
+    if (!name || !item) {
+      alert("Please fill in your name and item.");
+      return;
+    }
+
+    const container = document.getElementById('output');
+    const entry = document.createElement('div');
+    entry.className = 'card';
+    entry.innerHTML = `<strong>${item}</strong><br>Donor: ${name}<br>${desc}`;
+    container.appendChild(entry);
+
+    document.getElementById('donorName').value = "";
+    document.getElementById('donorItem').value = "";
+    document.getElementById('donorDesc').value = "";
+  }
+</script>
+
+</body>
+</html>
